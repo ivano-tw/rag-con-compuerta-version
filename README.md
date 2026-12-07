@@ -18,6 +18,7 @@ docker run -d --name tesis-qdrant -p 6333:6333 -p 6334:6334 \
   -v "$PWD/data/qdrant_storage:/qdrant/storage" qdrant/qdrant:v1.12.4
 for v in 3.12 3.13 3.14; do
   git clone --depth 1 -b $v https://github.com/python/python-docs-es.git data/raw/py$v
+  git -C data/raw/py$v submodule update --init --depth 1 cpython   # .rst de CPython (firmas)
 done
 cp .env.example .env   # y completar ANTHROPIC_API_KEY
 ```
@@ -26,6 +27,7 @@ cp .env.example .env   # y completar ANTHROPIC_API_KEY
 
 ```bash
 python scripts/01_build_corpus.py     # corpus + estadísticas  -> results/corpus_stats.json
+# python scripts/01b_align_with_rst.py  # solo si el corpus se armó antes de este paso (firmas, docs eliminados)
 python scripts/02_build_index.py      # embeddings + Qdrant
 python scripts/03_build_evalset.py    # preguntas (LLM)        -> data/processed/questions.csv
 python scripts/03b_build_evalset_batch2.py  # segunda tanda hasta 180 -> data/processed/batch2/
@@ -41,7 +43,7 @@ vuelve a facturar las llamadas ya hechas.
 ```
 src/vgate/
   config.py    rutas, modelos y parámetros (sobrescribibles por variables de entorno)
-  corpus.py    lectura de .po, fragmentación, presencia de segmentos por versión
+  corpus.py    lectura de .po, alineación con el .rst (firmas, docs eliminados), fragmentos
   index.py     embeddings E5 + Qdrant
   evalset.py   cambios del whatsnew -> preguntas con pasaje de oro
   llm.py       cliente Claude con salidas estructuradas y caché
