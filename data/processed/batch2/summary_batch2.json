@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-06T17:34:15+00:00",
+  "via": "2.1.280 (Claude Code)",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "max_per_doc": 3,
+  "max_per_doc_limit": 10,
+  "changes_by_max_per_doc": {
+    "3": 76,
+    "4": 19,
+    "5": 12,
+    "6": 2
+  },
+  "target_per_pair": 90,
+  "first_batch": {
+    "3.12->3.13": 49,
+    "3.13->3.14": 78
+  },
+  "needed": {
+    "3.12->3.13": 41,
+    "3.13->3.14": 12
+  },
+  "selected": {
+    "3.12->3.13": 41,
+    "3.13->3.14": 12
+  },
+  "final_total": {
+    "3.12->3.13": 90,
+    "3.13->3.14": 90
+  },
+  "changes_processed": 109,
+  "changes_usable": 45,
+  "questions_built": 55,
+  "calls_this_run": 0,
+  "calls_batch2_total": 85,
+  "tokens_batch2": {
+    "input": 405182,
+    "output": 49906
+  },
+  "cost_usd_equivalent_batch2": 3.53,
+  "stopped": null,
+  "changes_left_unused": {
+    "3.12->3.13": 28,
+    "3.13->3.14": 111
+  }
+}

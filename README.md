@@ -28,6 +28,7 @@ cp .env.example .env   # y completar ANTHROPIC_API_KEY
 python scripts/01_build_corpus.py     # corpus + estadísticas  -> results/corpus_stats.json
 python scripts/02_build_index.py      # embeddings + Qdrant
 python scripts/03_build_evalset.py    # preguntas (LLM)        -> data/processed/questions.csv
+python scripts/03b_build_evalset_batch2.py  # segunda tanda hasta 180 -> data/processed/batch2/
 python scripts/04_run_rag.py          # RAG + señales + juez   -> results/runs.parquet
 python scripts/05_evaluate.py         # compuertas + métricas  -> results/evaluation.json, risk_coverage.png
 ```
