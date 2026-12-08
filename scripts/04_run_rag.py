@@ -5,6 +5,7 @@ autorater de suficiencia -> señales de versión -> juez. Guarda results/runs.pa
 y un diagnóstico de recuperación en results/retrieval_diagnostics.json.
 """
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -14,7 +15,7 @@ import pandas as pd  # noqa: E402
 
 from vgate import config, corpus, llm, rag, signals  # noqa: E402
 
-qs = pd.read_csv(config.PROCESSED / "questions.csv", dtype={"target_version": str, "other_version": str})
+qs = pd.read_csv(config.PROCESSED / os.getenv("VGATE_QUESTIONS", "questions.csv"), dtype={"target_version": str, "other_version": str})
 chunks = corpus.load_chunks()
 hashes = chunks.set_index("chunk_id")["src_hashes"].to_dict()
 presence = corpus.load_presence()

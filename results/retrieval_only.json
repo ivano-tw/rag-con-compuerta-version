@@ -1,86 +1,86 @@
 {
   "overall": {
-    "n": 127,
-    "gold_recall_at_8": 0.606,
-    "gold_mrr": 0.359,
-    "gold_doc_in_top8": 0.969,
-    "top1_from_other_version": 0.559,
+    "n": 168,
+    "gold_recall_at_8": 0.679,
+    "gold_mrr": 0.378,
+    "gold_doc_in_top8": 0.976,
+    "top1_from_other_version": 0.643,
     "top1_misaligned": 0.315,
-    "any_misaligned_in_top8": 0.874,
-    "mean_frac_same_version_top8": 0.359,
-    "mean_ver_w": 0.896
+    "any_misaligned_in_top8": 0.851,
+    "mean_frac_same_version_top8": 0.36,
+    "mean_ver_w": 0.915
   },
   "version_parse_accuracy": 1.0,
   "by_pair": {
     "3.12->3.13": {
-      "n": 49,
-      "gold_recall_at_8": 0.633,
-      "gold_mrr": 0.406,
-      "gold_doc_in_top8": 1.0,
-      "top1_from_other_version": 0.551,
-      "top1_misaligned": 0.245,
-      "any_misaligned_in_top8": 0.878,
-      "mean_frac_same_version_top8": 0.362,
-      "mean_ver_w": 0.918
+      "n": 87,
+      "gold_recall_at_8": 0.667,
+      "gold_mrr": 0.377,
+      "gold_doc_in_top8": 0.966,
+      "top1_from_other_version": 0.678,
+      "top1_misaligned": 0.31,
+      "any_misaligned_in_top8": 0.874,
+      "mean_frac_same_version_top8": 0.375,
+      "mean_ver_w": 0.925
     },
     "3.13->3.14": {
-      "n": 78,
-      "gold_recall_at_8": 0.59,
-      "gold_mrr": 0.329,
-      "gold_doc_in_top8": 0.949,
-      "top1_from_other_version": 0.564,
-      "top1_misaligned": 0.359,
-      "any_misaligned_in_top8": 0.872,
-      "mean_frac_same_version_top8": 0.357,
-      "mean_ver_w": 0.882
+      "n": 81,
+      "gold_recall_at_8": 0.691,
+      "gold_mrr": 0.379,
+      "gold_doc_in_top8": 0.988,
+      "top1_from_other_version": 0.605,
+      "top1_misaligned": 0.321,
+      "any_misaligned_in_top8": 0.827,
+      "mean_frac_same_version_top8": 0.344,
+      "mean_ver_w": 0.904
     }
   },
   "by_target": {
     "anterior": {
-      "n": 33,
-      "gold_recall_at_8": 0.758,
-      "gold_mrr": 0.516,
+      "n": 36,
+      "gold_recall_at_8": 0.889,
+      "gold_mrr": 0.593,
       "gold_doc_in_top8": 1.0,
-      "top1_from_other_version": 0.606,
-      "top1_misaligned": 0.394,
-      "any_misaligned_in_top8": 0.939,
-      "mean_frac_same_version_top8": 0.333,
-      "mean_ver_w": 0.885
+      "top1_from_other_version": 0.528,
+      "top1_misaligned": 0.333,
+      "any_misaligned_in_top8": 0.944,
+      "mean_frac_same_version_top8": 0.378,
+      "mean_ver_w": 0.902
     },
     "nueva": {
-      "n": 94,
-      "gold_recall_at_8": 0.553,
-      "gold_mrr": 0.304,
-      "gold_doc_in_top8": 0.957,
-      "top1_from_other_version": 0.543,
-      "top1_misaligned": 0.287,
-      "any_misaligned_in_top8": 0.851,
-      "mean_frac_same_version_top8": 0.368,
-      "mean_ver_w": 0.9
+      "n": 132,
+      "gold_recall_at_8": 0.621,
+      "gold_mrr": 0.32,
+      "gold_doc_in_top8": 0.97,
+      "top1_from_other_version": 0.674,
+      "top1_misaligned": 0.311,
+      "any_misaligned_in_top8": 0.826,
+      "mean_frac_same_version_top8": 0.355,
+      "mean_ver_w": 0.918
     }
   },
   "by_gold_language": {
     "gold_mayoritariamente_es": {
-      "n": 83,
-      "gold_recall_at_8": 0.747,
-      "gold_mrr": 0.489,
-      "gold_doc_in_top8": 0.964,
-      "top1_from_other_version": 0.542,
-      "top1_misaligned": 0.313,
-      "any_misaligned_in_top8": 0.88,
-      "mean_frac_same_version_top8": 0.364,
-      "mean_ver_w": 0.908
+      "n": 108,
+      "gold_recall_at_8": 0.843,
+      "gold_mrr": 0.49,
+      "gold_doc_in_top8": 1.0,
+      "top1_from_other_version": 0.602,
+      "top1_misaligned": 0.306,
+      "any_misaligned_in_top8": 0.833,
+      "mean_frac_same_version_top8": 0.376,
+      "mean_ver_w": 0.924
     },
     "gold_mayoritariamente_en": {
-      "n": 44,
-      "gold_recall_at_8": 0.341,
-      "gold_mrr": 0.114,
-      "gold_doc_in_top8": 0.977,
-      "top1_from_other_version": 0.591,
-      "top1_misaligned": 0.318,
-      "any_misaligned_in_top8": 0.864,
-      "mean_frac_same_version_top8": 0.349,
-      "mean_ver_w": 0.872
+      "n": 60,
+      "gold_recall_at_8": 0.383,
+      "gold_mrr": 0.177,
+      "gold_doc_in_top8": 0.933,
+      "top1_from_other_version": 0.717,
+      "top1_misaligned": 0.333,
+      "any_misaligned_in_top8": 0.883,
+      "mean_frac_same_version_top8": 0.331,
+      "mean_ver_w": 0.899
     }
   }
 }

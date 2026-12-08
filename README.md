@@ -38,6 +38,17 @@ python scripts/05_evaluate.py         # compuertas + métricas  -> results/evalu
 Las llamadas al LLM se guardan en `data/processed/llm_cache.jsonl`; re-ejecutar no
 vuelve a facturar las llamadas ya hechas.
 
+Corrida final (168 preguntas validadas, `data/processed/questions_final.csv`):
+
+```bash
+VGATE_QUESTIONS=questions_final.csv python scripts/04a_retrieval_diagnostics.py
+VGATE_QUESTIONS=questions_final.csv python scripts/04_run_rag.py
+python scripts/05_evaluate.py
+```
+
+Opcionales: `QDRANT_PATH=data/qdrant_local` usa el modo local de Qdrant (sin Docker,
+búsqueda exacta) y `VGATE_LLM_BACKEND=cli` hace las llamadas con `claude -p`.
+
 ## Estructura
 
 ```
