@@ -7,6 +7,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+import subprocess
+import tempfile
 import threading
 from concurrent.futures import ThreadPoolExecutor
 from typing import Callable, Iterable, TypeVar
@@ -73,6 +76,14 @@ def structured(
         data = cache[key]["output"]
         return None if data is None else schema.model_validate(data)
 
+    if os.getenv("VGATE_LLM_BACKEND") == "cli":
+        rec = {"key": key, "model": model, **_call_cli(model, system, user, schema, effort)}
+        with _lock:
+            cache[key] = rec
+            with _CACHE_PATH.open("a") as f:
+                f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        return None if rec["output"] is None else schema.model_validate(rec["output"])
+
     kwargs = {}
     if model in _FALLBACK_MODELS:
         kwargs = {"betas": ["server-side-fallback-2026-07-01"], "fallbacks": "default"}
@@ -99,6 +110,38 @@ def structured(
         with _CACHE_PATH.open("a") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
     return parsed
+
+
+def _call_cli(model: str, system: str, user: str, schema: type[T], effort: str) -> dict:
+    """Misma llamada vía `claude -p` (suscripción), sin herramientas ni configuración local."""
+    cmd = [
+        "claude", "-p", "--model", model, "--effort", effort, "--system-prompt", system, "--tools", "",
+        "--json-schema", json.dumps(schema.model_json_schema()), "--output-format", "json",
+        "--no-session-persistence", "--safe-mode", "--strict-mcp-config",
+    ]
+    for attempt in range(3):
+        with tempfile.TemporaryDirectory() as empty_dir:
+            p = subprocess.run(cmd, input=user, capture_output=True, text=True, cwd=empty_dir, timeout=900)
+        try:
+            res = json.loads(p.stdout)
+            data = res.get("structured_output")
+            if data is None and not res.get("is_error"):
+                data = json.loads(res["result"])
+            if res.get("is_error") or data is None:
+                raise ValueError(str(res.get("result"))[:300])
+            break
+        except (json.JSONDecodeError, ValueError, KeyError) as e:
+            if attempt == 2:
+                raise RuntimeError(f"claude -p falló: {e} {p.stderr[-300:]}")
+    usage = res.get("usage", {})
+    return {
+        "output": schema.model_validate(data).model_dump(),
+        "stop_reason": res.get("stop_reason"),
+        "input_tokens": usage.get("input_tokens", 0) + usage.get("cache_read_input_tokens", 0)
+        + usage.get("cache_creation_input_tokens", 0),
+        "output_tokens": usage.get("output_tokens", 0),
+        "backend": "cli",
+    }
 
 
 def pmap(fn: Callable, items: Iterable, desc: str = "") -> list:

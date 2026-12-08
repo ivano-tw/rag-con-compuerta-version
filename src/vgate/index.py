@@ -6,6 +6,7 @@ recupera. El payload conserva la versión para calcular la señal de alineación
 """
 from __future__ import annotations
 
+import os
 from functools import lru_cache
 
 import numpy as np
@@ -19,7 +20,7 @@ from . import config
 
 @lru_cache(maxsize=1)
 def embedder() -> SentenceTransformer:
-    device = "mps" if torch.backends.mps.is_available() else "cpu"
+    device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
     model = SentenceTransformer(config.EMBED_MODEL, device=device)
     model.max_seq_length = 384  # fragmentos de ~750 caracteres caben holgadamente
     return model
@@ -38,6 +39,9 @@ def embed_queries(texts: list[str]) -> np.ndarray:
 
 @lru_cache(maxsize=1)
 def client() -> QdrantClient:
+    # QDRANT_PATH: modo local de qdrant-client, sin servidor (búsqueda exacta).
+    if os.getenv("QDRANT_PATH"):
+        return QdrantClient(path=os.getenv("QDRANT_PATH"))
     return QdrantClient(url=config.QDRANT_URL, timeout=60, check_compatibility=False)
 
 

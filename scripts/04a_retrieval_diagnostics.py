@@ -5,6 +5,7 @@ pasaje de oro, con qué frecuencia el primer fragmento pertenece a otra versión
 desalineado, y cómo se distribuye S_ver. Salida: results/retrieval_only.json
 """
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -14,7 +15,7 @@ import pandas as pd  # noqa: E402
 
 from vgate import config, corpus, rag, signals  # noqa: E402
 
-qs = pd.read_csv(config.PROCESSED / "questions.csv", dtype={"target_version": str, "other_version": str})
+qs = pd.read_csv(config.PROCESSED / os.getenv("VGATE_QUESTIONS", "questions.csv"), dtype={"target_version": str, "other_version": str})
 chunks = corpus.load_chunks()
 ci = chunks.set_index("chunk_id")
 hashes = ci["src_hashes"].to_dict()

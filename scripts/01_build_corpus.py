@@ -22,6 +22,7 @@ for v, g in full.groupby("version"):
 stats["full_corpus"]["total_segments"] = int(len(full))
 
 seg, chunks = corpus.build()
+seg = seg[seg.lang != "sig"]  # las estadísticas son sobre el texto, sin las firmas
 for v in config.VERSIONS:
     s, c = seg[seg.version == v], chunks[chunks.version == v]
     stats["indexed_subset"][v] = {
